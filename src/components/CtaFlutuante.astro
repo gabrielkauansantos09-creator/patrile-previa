@@ -1,0 +1,86 @@
+---
+import { site, telHref } from '../lib/site';
+import Icone from './Icone.astro';
+---
+
+<a class="cta-flutuante" href={telHref} aria-label={`Ligar para ${site.telefone.exibicao}`}>
+  <Icone nome="telefone" tamanho={18} class="icone" />
+  <span>Ligar</span>
+</a>
+
+<style>
+  .cta-flutuante {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 55;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0.7rem 1.2rem;
+    border-radius: var(--raio-full);
+    background: var(--terracota-escuro);
+    color: #fff;
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 16px 30px -14px rgb(34 26 19 / 55%);
+    transform: translateY(var(--fy, 0px)) scale(var(--fs, 1));
+    transition:
+      transform 300ms var(--ease-spring),
+      opacity 260ms var(--ease-out),
+      background-color var(--dur) var(--ease-out);
+  }
+
+  :global(.js) .cta-flutuante {
+    --fy: 18px;
+    --fs: 0.94;
+
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :global(.js) .cta-flutuante[data-visivel] {
+    --fy: 0px;
+    --fs: 1;
+
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  :global(.js) .cta-flutuante[data-oculto] {
+    --fy: 12px;
+    --fs: 0.96;
+
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cta-flutuante:hover {
+    --fy: -2px;
+
+    background: var(--terracota-forte);
+  }
+
+  .cta-flutuante:active {
+    --fs: 0.96;
+  }
+
+  @media (min-width: 940px) {
+    .cta-flutuante {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-flutuante,
+    .cta-flutuante:hover,
+    .cta-flutuante:active {
+      --fy: 0px;
+      --fs: 1;
+
+      transition: none;
+    }
+  }
+</style>

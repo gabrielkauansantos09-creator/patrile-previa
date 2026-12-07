@@ -1,0 +1,28 @@
+{
+  "itens": [
+    {
+      "pergunta": "Qual é o horário de funcionamento?",
+      "resposta": "Segunda a sexta, das 9h às 17h30; sábado, das 9h às 12h30; domingo fechado. O horário é o informado no Google — confirme pelo telefone (19) 3583-4330 antes de ir."
+    },
+    {
+      "pergunta": "Onde fica a Loja Patrile?",
+      "resposta": "Av. Cel. Rafael Tobias, 1172 — Centro, Descalvado–SP, CEP 13690-000."
+    },
+    {
+      "pergunta": "O que a loja vende?",
+      "resposta": "Armarinho e aviamentos (linhas, botões, zíperes, elásticos, lãs e feltros), papelaria e material de escritório. A variedade disponível é confirmada no balcão."
+    },
+    {
+      "pergunta": "Desde quando a loja existe?",
+      "resposta": "A Patrile Papelaria e Aviamentos Ltda. foi fundada em 19 de julho de 1985 e segue com situação cadastral ativa."
+    },
+    {
+      "pergunta": "Tem loja online ou entrega?",
+      "resposta": "Não há informação de venda online ou entrega. Este site é informativo e as compras são feitas na loja."
+    },
+    {
+      "pergunta": "Como falar com a loja?",
+      "resposta": "Pelo telefone (19) 3583-4330, no horário de funcionamento, ou pessoalmente na Av. Cel. Rafael Tobias, 1172."
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+---
+import { vitrine } from '../lib/site';
+import Icone from './Icone.astro';
+---
+
+<section class="secao" id="vitrine">
+  <div class="container">
+    <div class="cabecalho-secao" data-reveal>
+      <p class="olho">O que você encontra</p>
+      <h2>Armarinho, papelaria e material de escritório</h2>
+      <p>
+        A loja é conhecida pelos artigos de armarinho e aviamentos. Papelaria e material de
+        escritório completam o balcão, para resolver a compra em uma ida só.
+      </p>
+    </div>
+
+    <ul class="vitrine">
+      {
+        vitrine.itens.map((item, indice) => (
+          <li class="vitrine__item" data-reveal style={`--reveal-delay:${indice * 80}ms`}>
+            <div class="vitrine__cartao cartao" data-tilt>
+              <div class="vitrine__topo">
+                <span class="vitrine__icone">
+                  <Icone nome={item.icone} tamanho={22} class="icone" />
+                </span>
+                <span class="vitrine__numero">0{indice + 1}</span>
+              </div>
+
+              <h3>{item.titulo}</h3>
+              <p class="vitrine__resumo">{item.resumo}</p>
+
+              {item.detalhes.length > 0 && (
+                <ul class="vitrine__detalhes">
+                  {item.detalhes.map((detalhe) => (
+                    <li>{detalhe}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="nota-ilustrativa">{vitrine.nota}</p>
+  </div>
+</section>
+
+<style>
+  .vitrine {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+    perspective: 1200px;
+  }
+
+  .vitrine__cartao {
+    --rx: 0deg;
+    --ry: 0deg;
+    --ly: 0px;
+
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+    height: 100%;
+    padding: 1.5rem 1.4rem 1.6rem;
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--ly), 0);
+    transform-style: preserve-3d;
+    transition:
+      transform 420ms var(--ease-out),
+      box-shadow 420ms var(--ease-out),
+      border-color 320ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .vitrine__cartao:hover {
+      --ly: -6px;
+
+      border-color: color-mix(in srgb, var(--terracota) 42%, transparent);
+      box-shadow: var(--sombra-2);
+    }
+  }
+
+  .vitrine__cartao:active {
+    --ly: 0px;
+
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(0.985);
+  }
+
+  .vitrine__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+  }
+
+  .vitrine__icone {
+    display: inline-grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border: 1px solid color-mix(in srgb, var(--terracota) 28%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--terracota) 7%, transparent);
+    color: var(--terracota-escuro);
+    transition: transform var(--dur) var(--ease-spring);
+  }
+
+  .vitrine__cartao:hover .vitrine__icone {
+    transform: translateY(-2px) rotate(-4deg) scale(1.05);
+  }
+
+  .vitrine__numero {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--tinta-suave);
+  }
+
+  .vitrine h3 {
+    font-size: 1.5rem;
+  }
+
+  .vitrine__resumo {
+    font-size: 0.94rem;
+    color: var(--tinta-suave);
+  }
+
+  .vitrine__detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--linha);
+  }
+
+  .vitrine__detalhes li {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-full);
+    font-size: 0.78rem;
+    color: var(--tinta-suave);
+    transition:
+      border-color var(--dur) var(--ease-out),
+      color var(--dur) var(--ease-out);
+  }
+
+  .vitrine__cartao:hover .vitrine__detalhes li {
+    border-color: color-mix(in srgb, var(--terracota) 32%, transparent);
+    color: var(--tinta);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vitrine__cartao,
+    .vitrine__cartao:active,
+    .vitrine__cartao:hover .vitrine__icone {
+      transform: none;
+      transition: none;
+    }
+  }
+</style>

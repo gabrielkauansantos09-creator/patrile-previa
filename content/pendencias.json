@@ -1,0 +1,97 @@
+{
+  "atualizadoEm": "2026-12-07",
+  "nota": "Cada item com estado \"aberto\" e bloqueiaPublicacao=true faz o script npm run check:publish falhar.",
+  "itens": [
+    {
+      "id": "horario-confirmar",
+      "titulo": "Confirmar horário com a loja",
+      "detalhe": "Segunda a sexta (9h–17h30), sábado (9h–12h30) e domingo fechado vieram do Google. Precisa de confirmação para entrar no JSON-LD e no site sem ressalva.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "fotos-reais",
+      "titulo": "Fotos reais autorizadas",
+      "detalhe": "Todas as imagens são ilustrativas (geradas por IA). Substituir por fotos da fachada, do interior e dos produtos com autorização de uso.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "catalogo",
+      "titulo": "Lista completa de produtos",
+      "detalhe": "A ficha confirma armarinho/aviamentos (linhas, botões, zíperes, elásticos, lãs, feltros), papelaria e material de escritório. Itens e marcas específicos não foram confirmados.",
+      "bloqueiaPublicacao": false,
+      "estado": "aberto"
+    },
+    {
+      "id": "precos",
+      "titulo": "Preços ou política de preços",
+      "detalhe": "Nenhum valor informado. O site não exibe preços.",
+      "bloqueiaPublicacao": false,
+      "estado": "aberto"
+    },
+    {
+      "id": "formas-pagamento",
+      "titulo": "Formas de pagamento",
+      "detalhe": "Não informadas (dinheiro, cartão, parcelamento, Pix).",
+      "bloqueiaPublicacao": false,
+      "estado": "aberto"
+    },
+    {
+      "id": "entrega",
+      "titulo": "Entrega ou venda online",
+      "detalhe": "Não confirmadas. O site informa que não há dados de venda online e não promete entrega.",
+      "bloqueiaPublicacao": false,
+      "estado": "aberto"
+    },
+    {
+      "id": "whatsapp",
+      "titulo": "WhatsApp da loja",
+      "detalhe": "Não informado. Os CTAs usam o telefone fixo.",
+      "bloqueiaPublicacao": false,
+      "estado": "aberto"
+    },
+    {
+      "id": "depoimentos",
+      "titulo": "Depoimentos autorizados",
+      "detalhe": "Nenhum depoimento por escrito. A seção está oculta; apenas a nota agregada do Google é exibida.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "google-revalidar",
+      "titulo": "Revalidar nota do Google",
+      "detalhe": "A nota 4,7 veio de fonte secundária e sem número de avaliações. Revalidar no perfil e registrar a contagem e a data da consulta.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "dominio",
+      "titulo": "Domínio definitivo",
+      "detalhe": "astro.config.mjs usa https://www.lojapatrile.com.br como placeholder.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    },
+    {
+      "id": "logo",
+      "titulo": "Logo",
+      "detalhe": "Não há arquivo de logo. O site usa wordmark tipográfico; substituir se existir logo oficial.",
+      "bloqueiaPublicacao": false,
+      "estado": "aberto"
+    },
+    {
+      "id": "instagram",
+      "titulo": "Instagram / redes sociais",
+      "detalhe": "Perfil oficial não confirmado; os links não aparecem no rodapé enquanto forem null.",
+      "bloqueiaPublicacao": false,
+      "estado": "aberto"
+    },
+    {
+      "id": "revisao-textos",
+      "titulo": "Revisão dos textos pelo dono",
+      "detalhe": "Todos os textos usam apenas os dados da ficha comercial e precisam de aprovação final.",
+      "bloqueiaPublicacao": true,
+      "estado": "aberto"
+    }
+  ]
+}

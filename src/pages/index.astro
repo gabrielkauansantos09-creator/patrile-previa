@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Vitrine from '../components/Vitrine.astro';
+import Historia from '../components/Historia.astro';
+import Galeria from '../components/Galeria.astro';
+import Avaliacoes from '../components/Avaliacoes.astro';
+import Localizacao from '../components/Localizacao.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import CtaFlutuante from '../components/CtaFlutuante.astro';
+import { isDev, pendenciasAbertas, pendenciasBloqueantes } from '../lib/site';
+
+const titulo = 'Loja Patrile — Armarinho, papelaria e aviamentos no Centro de Descalvado';
+const descricao =
+  'Armarinho e aviamentos, papelaria e material de escritório no Centro de Descalvado desde 1985. Linhas, botões, zíperes, lãs e feltros. Av. Cel. Rafael Tobias, 1172.';
+---
+
+<Base titulo={titulo} descricao={descricao}>
+  <Header />
+
+  <main id="conteudo">
+    <Hero />
+    <Vitrine />
+    <Historia />
+    <Galeria />
+    <Avaliacoes />
+    <Localizacao />
+    <Faq />
+  </main>
+
+  <CtaFlutuante />
+  <Footer />
+
+  {
+    isDev && (
+      <aside class="aviso-dev" role="status">
+        <strong>Prévia de desenvolvimento</strong>
+        <p>
+          {pendenciasBloqueantes.length} pendências bloqueiam a publicação ({pendenciasAbertas.length}{' '}
+          abertas no total). Rode <code>npm run check:publish</code>.
+        </p>
+      </aside>
+    )
+  }
+</Base>
+
+<style>
+  .aviso-dev {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 45;
+    max-width: 18rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px dashed var(--terracota);
+    border-radius: var(--raio-s);
+    background: rgb(255 253 248 / 96%);
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--tinta);
+    box-shadow: var(--sombra-1);
+  }
+
+  .aviso-dev strong {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--terracota-escuro);
+  }
+
+  .aviso-dev code {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+  }
+
+  @media (max-width: 939px) {
+    .aviso-dev {
+      bottom: 4.75rem;
+      max-width: 12rem;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/ui';
+</script>

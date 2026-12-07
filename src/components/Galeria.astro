@@ -1,0 +1,152 @@
+---
+import { Picture } from 'astro:assets';
+import { imagens } from '../lib/imagens';
+
+const fotos = [
+  {
+    imagem: 'aviamentos',
+    alt: 'Carretéis de linha, zíperes, botões e fita métrica sobre uma bandeja de madeira — imagem ilustrativa',
+    legenda: 'Aviamentos',
+  },
+  {
+    imagem: 'papelaria',
+    alt: 'Cadernos, blocos de papel, canetas e envelopes em uma prateleira — imagem ilustrativa',
+    legenda: 'Papelaria',
+  },
+  {
+    imagem: 'las',
+    alt: 'Novelos de lã em tons terrosos, placas de feltro e agulhas de tricô sobre uma mesa — imagem ilustrativa',
+    legenda: 'Lãs e feltros',
+  },
+  {
+    imagem: 'interior',
+    alt: 'Interior de loja tradicional de armarinho com balcão de madeira e gavetas de botões — imagem ilustrativa',
+    legenda: 'A loja',
+  },
+];
+---
+
+<section class="secao secao--gelo" id="galeria">
+  <div class="container">
+    <div class="cabecalho-secao" data-reveal>
+      <p class="olho">Na loja</p>
+      <h2>Um balcão de miudezas e papel</h2>
+      <p>
+        Gavetas de botões, carretéis de linha, feltros e lãs, junto com cadernos e material de
+        escritório. As imagens abaixo são ilustrativas — a loja real fica na Av. Cel. Rafael Tobias,
+        1172.
+      </p>
+    </div>
+
+    <ul class="galeria" tabindex="0" aria-label="Fotos ilustrativas da loja — deslize para ver mais">
+      {
+        fotos.map((foto, indice) => (
+          <li class="galeria__item" data-reveal style={`--reveal-delay:${indice * 80}ms`}>
+            <figure>
+              <div class="galeria__quadro">
+                <Picture
+                  src={imagens[foto.imagem]}
+                  formats={['avif', 'webp']}
+                  widths={[360, 520, 720]}
+                  sizes="(max-width: 700px) 82vw, 46vw"
+                  alt={foto.alt}
+                  loading="lazy"
+                  class="galeria__img"
+                />
+              </div>
+              <figcaption>
+                {foto.legenda}
+                <span>Imagem ilustrativa</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .galeria {
+    display: grid;
+    gap: 1.1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .galeria__item figure {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  .galeria__quadro {
+    overflow: hidden;
+    border-radius: var(--raio-m);
+    background: var(--linha);
+    box-shadow: var(--sombra-1);
+  }
+
+  .galeria__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .galeria__item:hover .galeria__img {
+      transform: scale(1.04);
+    }
+  }
+
+  figcaption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--tinta);
+  }
+
+  figcaption span {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+  }
+
+  /* celular: carrossel deslizável */
+  @media (max-width: 700px) {
+    .galeria {
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: 82%;
+      gap: 0.9rem;
+      margin-inline: -1.25rem;
+      padding: 0.25rem 1.25rem 1rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 1.25rem;
+      scrollbar-width: none;
+    }
+
+    .galeria::-webkit-scrollbar {
+      display: none;
+    }
+
+    .galeria__item {
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .galeria__item:hover .galeria__img {
+      transform: none;
+    }
+  }
+</style>

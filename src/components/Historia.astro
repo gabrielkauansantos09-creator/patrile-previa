@@ -1,0 +1,81 @@
+---
+import { historia, site } from '../lib/site';
+---
+
+<section class="secao secao--escura" id="historia">
+  <div class="container">
+    <div class="cabecalho-secao" data-reveal>
+      <p class="olho">Desde 1985</p>
+      <h2>Quatro décadas de comércio no Centro</h2>
+      <p>
+        A Patrile Papelaria e Aviamentos Ltda. foi fundada em 19 de julho de 1985 e segue com
+        situação cadastral ativa. É a história de uma loja de bairro que atravessou gerações no
+        mesmo ramo.
+      </p>
+    </div>
+
+    <ol class="marcos">
+      {
+        historia.marcos.map((marco, indice) => (
+          <li class="marco" data-reveal style={`--reveal-delay:${indice * 90}ms`}>
+            <span class="marco__ano">{marco.ano}</span>
+            <span class="marco__linha" aria-hidden="true" />
+            <h3>{marco.titulo}</h3>
+            <p>{marco.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="historia__nota">
+      {historia.nota} Situação cadastral: {site.empresa.situacao}.
+    </p>
+  </div>
+</section>
+
+<style>
+  .marcos {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+
+  .marco {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(246 239 227 / 16%);
+  }
+
+  .marco__ano {
+    font-family: var(--serif);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--dourado);
+  }
+
+  .marco__linha {
+    width: 1.75rem;
+    height: 1px;
+    background: rgb(246 239 227 / 24%);
+    margin-block: 0.35rem;
+  }
+
+  .marco h3 {
+    font-size: 1.35rem;
+    color: var(--creme);
+  }
+
+  .marco p {
+    font-size: 0.92rem;
+    color: color-mix(in srgb, var(--creme) 74%, transparent);
+  }
+
+  .historia__nota {
+    margin-top: 2.25rem;
+    max-width: 70ch;
+    font-size: 0.85rem;
+    color: color-mix(in srgb, var(--creme) 70%, transparent);
+  }
+</style>

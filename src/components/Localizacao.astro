@@ -1,0 +1,215 @@
+---
+import { site, telefone, telHref, enderecoLinha, mapaRota, mapaEmbed, faixaHorario, isDev } from '../lib/site';
+import Icone from './Icone.astro';
+---
+
+<section class="secao" id="onde">
+  <div class="container onde">
+    <div class="onde__info" data-reveal>
+      <p class="olho">Localização</p>
+      <h2>No Centro de Descalvado</h2>
+
+      <address class="onde__bloco">
+        <strong>{site.nome}</strong>
+        <span>{enderecoLinha()}</span>
+        <span>CEP {site.endereco.cep}</span>
+      </address>
+
+      <div class="onde__bloco">
+        <strong>Horário</strong>
+        <ul class="onde__horarios">
+          {
+            site.horarios.faixas.map((faixa) => (
+              <li>
+                <span>{faixa.dias}</span>
+                <span>{faixaHorario('', faixa.abertura, faixa.fechamento).replace(', ', '')}</span>
+              </li>
+            ))
+          }
+          <li>
+            <span>{site.horarios.fechado}</span>
+            <span>Fechado</span>
+          </li>
+        </ul>
+        <span class="onde__dica">
+          Horário informado no {site.horarios.fonte}. Confirme pelo telefone antes de ir.
+        </span>
+        {isDev && !site.horarios.confirmado && (
+          <span class="onde__pendente">Pendente: confirmar horário com a loja</span>
+        )}
+      </div>
+
+      <div class="onde__bloco">
+        <strong>Contato</strong>
+        <a href={telHref}>{telefone}</a>
+      </div>
+
+      <div class="onde__acoes">
+        <a class="botao botao--primario" href={mapaRota} target="_blank" rel="noopener noreferrer">
+          Como chegar
+        </a>
+        <a class="botao botao--secundario" href={telHref}>Ligar</a>
+      </div>
+    </div>
+
+    <div class="mapa" data-mapa data-reveal>
+      <button class="mapa__fachada" type="button" data-mapa-btn data-src={mapaEmbed}>
+        <span class="mapa__pin">
+          <Icone nome="pin" tamanho={26} class="icone" />
+        </span>
+        <span class="mapa__titulo">Ver o mapa</span>
+        <span class="mapa__texto">{enderecoLinha()}</span>
+        <span class="mapa__aviso">
+          O mapa do Google só é carregado quando você toca aqui — nenhum cookie antes disso.
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .onde {
+    display: grid;
+    gap: clamp(2rem, 1rem + 3vw, 3.5rem);
+    align-items: start;
+  }
+
+  .onde__info {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 42ch;
+  }
+
+  .onde__bloco {
+    display: grid;
+    gap: 0.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--linha);
+    font-style: normal;
+    font-size: 0.94rem;
+  }
+
+  .onde__bloco strong {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+  }
+
+  .onde__bloco a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-weight: 600;
+    color: var(--terracota-escuro);
+  }
+
+  .onde__horarios {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0.2rem 0;
+  }
+
+  .onde__horarios li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 22rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .onde__horarios li span:first-child {
+    color: var(--tinta-suave);
+  }
+
+  .onde__dica,
+  .onde__pendente {
+    font-size: 0.82rem;
+    color: var(--tinta-suave);
+  }
+
+  .onde__pendente {
+    color: var(--terracota-escuro);
+    font-size: 0.78rem;
+  }
+
+  .onde__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+  }
+
+  .mapa {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-g);
+    background: color-mix(in srgb, var(--terracota) 5%, var(--creme));
+    box-shadow: var(--sombra-1);
+  }
+
+  .mapa iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .mapa__fachada {
+    display: grid;
+    place-content: center;
+    gap: 0.35rem;
+    width: 100%;
+    height: 100%;
+    padding: 1.5rem;
+    text-align: center;
+    background-image:
+      radial-gradient(circle at 30% 22%, color-mix(in srgb, var(--terracota) 14%, transparent), transparent 55%),
+      repeating-linear-gradient(45deg, transparent 0 18px, rgb(178 68 28 / 5%) 18px 19px);
+    transition:
+      background-color var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out);
+  }
+
+  .mapa__fachada:active {
+    transform: scale(0.992);
+  }
+
+  .mapa__pin {
+    display: inline-flex;
+    justify-content: center;
+    color: var(--terracota-escuro);
+    transition: transform var(--dur) var(--ease-spring);
+  }
+
+  .mapa__fachada:active .mapa__pin,
+  .mapa__fachada:focus-visible .mapa__pin {
+    transform: translateY(-4px);
+  }
+
+  .mapa__titulo {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--tinta);
+  }
+
+  .mapa__texto {
+    font-size: 0.88rem;
+    color: var(--tinta-suave);
+  }
+
+  .mapa__aviso {
+    max-width: 34ch;
+    margin: 0.4rem auto 0;
+    font-size: 0.74rem;
+    color: var(--tinta-suave);
+  }
+
+  @media (min-width: 940px) {
+    .onde {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+</style>

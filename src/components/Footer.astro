@@ -1,0 +1,188 @@
+---
+import { site, telefone, telHref, enderecoLinha } from '../lib/site';
+
+const ano = new Date().getFullYear();
+
+const navegacao = [
+  { href: '#vitrine', texto: 'O que você encontra' },
+  { href: '#historia', texto: 'Desde 1985' },
+  { href: '#galeria', texto: 'Na loja' },
+  { href: '#avaliacoes', texto: 'Avaliações' },
+  { href: '#onde', texto: 'Localização' },
+  { href: '#faq', texto: 'Dúvidas' },
+];
+---
+
+<footer class="rodape">
+  <div class="container rodape__grade">
+    <div class="rodape__marca">
+      <span class="rodape__selo" aria-hidden="true">
+        <span class="rodape__linha"></span>
+        <span class="rodape__linha rodape__linha--larga"></span>
+        <span class="rodape__linha"></span>
+      </span>
+      <p class="rodape__nome">{site.nome}</p>
+      <p class="rodape__desc">
+        {site.segmento} no Centro de Descalvado, desde 1985. Armarinho, aviamentos, papelaria e
+        material de escritório.
+      </p>
+    </div>
+
+    <div class="rodape__col">
+      <h2 class="rodape__titulo">Contato</h2>
+      <address>
+        <span>{enderecoLinha()}</span>
+        <span>CEP {site.endereco.cep}</span>
+        <a href={telHref}>{telefone}</a>
+      </address>
+    </div>
+
+    <div class="rodape__col">
+      <h2 class="rodape__titulo">Navegar</h2>
+      <ul class="rodape__links">
+        {
+          navegacao.map((link) => (
+            <li>
+              <a href={link.href}>{link.texto}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="container rodape__base">
+    <p>© {ano} {site.nome}. Todos os direitos reservados.</p>
+    <p>
+      {site.razaoSocial} · CNPJ {site.empresa.cnpj}. Imagens ilustrativas, não são fotos da loja.
+      Site sem rastreamento: nenhum cookie é usado antes de você abrir o mapa.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 4rem) 2rem;
+    background: var(--noite);
+    color: color-mix(in srgb, var(--creme) 84%, transparent);
+  }
+
+  .rodape__grade {
+    display: grid;
+    gap: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .rodape__marca {
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+    max-width: 36ch;
+  }
+
+  .rodape__selo {
+    display: grid;
+    gap: 3px;
+    place-content: center;
+    justify-items: start;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding-left: 0.62rem;
+    border: 1px solid rgb(246 239 227 / 26%);
+    border-radius: 50%;
+  }
+
+  .rodape__linha {
+    display: block;
+    width: 0.7rem;
+    height: 1.5px;
+    border-radius: 2px;
+    background: var(--dourado);
+  }
+
+  .rodape__linha--larga {
+    width: 1rem;
+  }
+
+  .rodape__nome {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--creme);
+  }
+
+  .rodape__desc {
+    font-size: 0.88rem;
+  }
+
+  .rodape__titulo {
+    margin-bottom: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dourado);
+  }
+
+  .rodape__col address {
+    display: grid;
+    gap: 0.3rem;
+    font-style: normal;
+    font-size: 0.9rem;
+  }
+
+  .rodape__col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: var(--creme);
+    text-decoration: none;
+  }
+
+  .rodape__col a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .rodape__links {
+    display: grid;
+    gap: 0.1rem;
+    font-size: 0.9rem;
+  }
+
+  .rodape__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(246 239 227 / 14%);
+    font-size: 0.78rem;
+    color: color-mix(in srgb, var(--creme) 65%, transparent);
+  }
+
+  @media (min-width: 760px) {
+    .rodape__grade {
+      grid-template-columns: 1.4fr 1fr 0.8fr;
+      gap: 3rem;
+    }
+  }
+
+  @media (max-width: 939px) {
+    .rodape {
+      padding-bottom: 6rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .rodape__col a,
+    .rodape__links a {
+      min-height: 44px;
+    }
+
+    .rodape__base {
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+  }
+</style>

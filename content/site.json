@@ -1,0 +1,49 @@
+{
+  "nome": "Loja Patrile",
+  "nomeCompleto": "Loja Patrile — Papelaria e Aviamentos",
+  "razaoSocial": "Patrile Papelaria e Aviamentos Ltda.",
+  "segmento": "Armarinho, papelaria e material de escritório",
+  "endereco": {
+    "rua": "Av. Cel. Rafael Tobias, 1172",
+    "bairro": "Centro",
+    "cidade": "Descalvado",
+    "uf": "SP",
+    "cep": "13690-000",
+    "pais": "BR"
+  },
+  "telefone": {
+    "exibicao": "(19) 3583-4330",
+    "e164": "+551935834330"
+  },
+  "horarios": {
+    "confirmado": false,
+    "fonte": "Google Maps",
+    "faixas": [
+      { "dias": "Segunda a sexta", "abertura": "09:00", "fechamento": "17:30" },
+      { "dias": "Sábado", "abertura": "09:00", "fechamento": "12:30" }
+    ],
+    "fechado": "Domingo"
+  },
+  "google": {
+    "nota": 4.7,
+    "avaliacoes": null,
+    "fonte": "Google",
+    "consultadoEm": null
+  },
+  "empresa": {
+    "fundadaEm": "1985-07-19",
+    "cnpj": "54.602.651/0001-80",
+    "situacao": "Ativa",
+    "fonte": "cadastro empresarial"
+  },
+  "redes": {
+    "instagram": null
+  },
+  "dominio": {
+    "url": "https://www.lojapatrile.com.br",
+    "confirmado": false
+  },
+  "mapa": {
+    "consulta": "Loja Patrile, Av. Cel. Rafael Tobias, 1172 - Centro, Descalvado - SP"
+  }
+}

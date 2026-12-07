@@ -1,0 +1,26 @@
+{
+  "nota": "A lista segue a ficha pública da loja. Variedade e disponibilidade de cada item são confirmadas no balcão.",
+  "itens": [
+    {
+      "id": "armarinho",
+      "titulo": "Armarinho e aviamentos",
+      "resumo": "A atividade principal da casa: miudezas para costura, reparo e trabalhos manuais.",
+      "detalhes": ["Linhas", "Botões", "Zíperes", "Elásticos", "Lãs", "Feltros"],
+      "icone": "linha"
+    },
+    {
+      "id": "papelaria",
+      "titulo": "Papelaria",
+      "resumo": "Papelaria e itens de papel, conforme a classificação da loja em diretórios comerciais.",
+      "detalhes": [],
+      "icone": "lapis"
+    },
+    {
+      "id": "escritorio",
+      "titulo": "Material de escritório",
+      "resumo": "Material de escritório no mesmo balcão, junto com papelaria e aviamentos.",
+      "detalhes": [],
+      "icone": "pasta"
+    }
+  ]
+}
